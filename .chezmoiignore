@@ -6,12 +6,20 @@
 README.md
 LICENSE
 CHANGELOG.md
+CONTRIBUTING.md
+SECURITY.md
+CODE_OF_CONDUCT.md
 install.sh
 ai
 bin
 brew
 docs
 scripts
+cmd
+internal
+demo
+go.mod
+go.sum
 
 # Work git identity is only materialized when a workEmail is configured.
 {{ if not (index . "workEmail") }}.config/git/work.gitconfig{{ end }}

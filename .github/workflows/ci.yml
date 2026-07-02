@@ -38,7 +38,7 @@ jobs:
         with:
           node-version: "20"
       - run: npm install -g markdownlint-cli
-      - run: markdownlint README.md CHANGELOG.md "docs/**/*.md" "ai/*.md" "demo/**/*.md"
+      - run: markdownlint README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md "docs/**/*.md" "ai/*.md" "demo/**/*.md"
 
   render:
     name: chezmoi render (${{ matrix.profile }})
@@ -66,6 +66,16 @@ jobs:
               workSigningKey = ""
           EOF
           chezmoi apply --source="$PWD" --dry-run --verbose
+      - name: No repo-only files leak into $HOME
+        # Guards .chezmoiignore: every managed top-level target must be a
+        # dotfile or Library — never repo files like cmd/, go.mod, or docs.
+        run: |
+          leaked="$(chezmoi managed --source="$PWD" | cut -d/ -f1 | sort -u | grep -Ev '^(\..*|Library)$' || true)"
+          if [ -n "$leaked" ]; then
+            echo "These repo files would be applied to \$HOME (add to .chezmoiignore):"
+            echo "$leaked"
+            exit 1
+          fi
       - name: Validate Brewfiles parse
         run: |
           for f in brew/Brewfile.*; do
