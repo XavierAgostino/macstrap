@@ -13,6 +13,10 @@ All notable changes to macstrap are documented here. The format follows
   `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1), GitHub issue forms, a PR
   template, and Dependabot updates for Go modules and Actions.
 - README: release badge and a Contributing section.
+- Homebrew tap: releases now publish a formula to
+  [XavierAgostino/homebrew-tap](https://github.com/XavierAgostino/homebrew-tap)
+  (`brew install XavierAgostino/tap/macstrap`).
+- OpenSSF Scorecard workflow (weekly + on push to main) and README badge.
 
 ### Changed
 
@@ -25,6 +29,10 @@ All notable changes to macstrap are documented here. The format follows
 
 ### Fixed
 
+- Docs render correctly on every screen: the docs-hub Mermaid flowchart (which
+  the GitHub mobile app doesn't render) is now a plain-text flow, and the
+  README's centered tables drop a nested-wrapper hack that drew a stray
+  bordered cell around them.
 - `.chezmoiignore` now excludes the Go sources (`cmd/`, `internal/`, `go.mod`,
   `go.sum`) and `demo/`, which `chezmoi apply` would otherwise have written
   into `$HOME`. CI now fails if a repo-only file would ever leak into the home

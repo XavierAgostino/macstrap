@@ -9,14 +9,9 @@ Start with the [README](../README.md) for the one-liner and GIFs. Pick a path be
 3. [SETUP.md §5](SETUP.md#5-post-bootstrap) — post-bootstrap checklist (1Password, GitHub, signing)
 4. [work-separation.md](work-separation.md) — if this is a work laptop
 
-```mermaid
-flowchart LR
-  install[install.sh] --> profile[Pick profile]
-  profile --> bootstrap[macstrap install]
-  bootstrap --> verify[macstrap doctor]
-  verify --> postRun[Post-bootstrap]
-  postRun --> maintain[macstrap update]
-  maintain --> optional[macstrap apps / cli]
+```text
+install.sh → pick profile → macstrap install → macstrap doctor → post-bootstrap
+ongoing:     macstrap update · macstrap apps · macstrap cli
 ```
 
 ## Guides
