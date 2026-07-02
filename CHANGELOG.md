@@ -14,6 +14,15 @@ All notable changes to macstrap are documented here. The format follows
   template, and Dependabot updates for Go modules and Actions.
 - README: release badge and a Contributing section.
 
+### Changed
+
+- TUI demo GIF: opens on the settled two-panel dashboard (Actions | Status with
+  health + next action) and now visits the CLI picker — grouped project CLIs,
+  live selection, and the preview pane. The recording also seeds a realistic
+  commit-signing warning (env-only `GIT_CONFIG_GLOBAL`; nothing on the
+  recording machine changes) so Doctor's "Suggested action" and Security's
+  advisory are visible instead of an all-green wall.
+
 ### Fixed
 
 - `.chezmoiignore` now excludes the Go sources (`cmd/`, `internal/`, `go.mod`,
