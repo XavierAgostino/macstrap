@@ -5,6 +5,7 @@
 ### Bootstrap a modern macOS dev environment, in one command
 
 [![CI](https://github.com/XavierAgostino/macstrap/actions/workflows/ci.yml/badge.svg)](https://github.com/XavierAgostino/macstrap/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/XavierAgostino/macstrap?color=blue)](https://github.com/XavierAgostino/macstrap/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?logo=apple&logoColor=white)
 ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
@@ -250,6 +251,13 @@ macstrap uninstall     # dry-run back-out (--apply to perform)
     </td>
   </tr>
 </table>
+
+## Contributing
+
+Bug reports, catalog additions, and PRs are welcome — see
+[CONTRIBUTING.md](CONTRIBUTING.md) for local setup, the checks CI runs, and
+conventions. Security issues go through [SECURITY.md](SECURITY.md), never
+public issues.
 
 ## License
 
