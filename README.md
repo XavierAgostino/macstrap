@@ -119,12 +119,34 @@ macstrap logs       # step logs from the last run
 
 <p align="center">Scripted walkthroughs — <code>macstrap demo &lt;name&gt;</code> installs nothing.</p>
 
-| Demo | Command |
-| --- | --- |
-| Setup preview | `macstrap demo` |
-| App picker | `macstrap demo apps` |
-| CLI picker | `macstrap demo cli` |
-| Doctor | `macstrap demo doctor` |
+<table align="center">
+  <tr>
+    <td align="center">
+<table>
+  <tr>
+    <th>Demo</th>
+    <th>Command</th>
+  </tr>
+  <tr>
+    <td align="center">Setup preview</td>
+    <td align="center"><code>macstrap demo</code></td>
+  </tr>
+  <tr>
+    <td align="center">App picker</td>
+    <td align="center"><code>macstrap demo apps</code></td>
+  </tr>
+  <tr>
+    <td align="center">CLI picker</td>
+    <td align="center"><code>macstrap demo cli</code></td>
+  </tr>
+  <tr>
+    <td align="center">Doctor</td>
+    <td align="center"><code>macstrap demo doctor</code></td>
+  </tr>
+</table>
+    </td>
+  </tr>
+</table>
 
 <p align="center"><strong>App picker</strong></p>
 
@@ -196,13 +218,38 @@ macstrap uninstall     # dry-run back-out (--apply to perform)
 
 ## Documentation
 
-| If you… | Start here |
-| --- | --- |
-| Just installed | [SETUP.md](docs/SETUP.md) |
-| Work laptop | [work-separation.md](docs/work-separation.md) |
-| Fork / customize | [docs/README.md](docs/README.md) |
-| Automate / agent | [AGENT-USAGE.md](docs/AGENT-USAGE.md) |
-| Something broke | [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) |
+<table align="center">
+  <tr>
+    <td align="center">
+<table>
+  <tr>
+    <th>If you…</th>
+    <th>Start here</th>
+  </tr>
+  <tr>
+    <td align="center">Just installed</td>
+    <td align="center"><a href="docs/SETUP.md">SETUP.md</a></td>
+  </tr>
+  <tr>
+    <td align="center">Work laptop</td>
+    <td align="center"><a href="docs/work-separation.md">work-separation.md</a></td>
+  </tr>
+  <tr>
+    <td align="center">Fork / customize</td>
+    <td align="center"><a href="docs/README.md">docs/README.md</a></td>
+  </tr>
+  <tr>
+    <td align="center">Automate / agent</td>
+    <td align="center"><a href="docs/AGENT-USAGE.md">AGENT-USAGE.md</a></td>
+  </tr>
+  <tr>
+    <td align="center">Something broke</td>
+    <td align="center"><a href="docs/TROUBLESHOOTING.md">TROUBLESHOOTING.md</a></td>
+  </tr>
+</table>
+    </td>
+  </tr>
+</table>
 
 ## License
 
