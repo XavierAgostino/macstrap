@@ -10,7 +10,7 @@ jobs:
     name: Lint (shell + actions)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: shellcheck
         run: |
           sudo apt-get update -qq && sudo apt-get install -y shellcheck
@@ -33,7 +33,7 @@ jobs:
     name: Markdownlint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
           node-version: "20"
@@ -47,7 +47,7 @@ jobs:
       matrix:
         profile: [personal, work]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install chezmoi
         run: brew install chezmoi
       - name: Seed ${{ matrix.profile }} config and dry-run apply
@@ -87,7 +87,7 @@ jobs:
     name: JSON contracts
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Every --json contract is valid JSON with the right schema
         run: |
           set -euo pipefail
@@ -104,7 +104,7 @@ jobs:
     name: Go (build + test)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
@@ -127,6 +127,6 @@ jobs:
     name: Catalog formulas resolve
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Every apps/cli catalog entry must exist in Homebrew
         run: bash scripts/check-catalog.sh --online
