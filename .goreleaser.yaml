@@ -35,6 +35,34 @@ archives:
 checksum:
   name_template: checksums.txt
 
+# Publishes a Homebrew cask to XavierAgostino/homebrew-tap on release
+# (`brew install XavierAgostino/tap/macstrap`). Needs the HOMEBREW_TAP_GITHUB_TOKEN
+# secret (fine-grained PAT, contents:write on homebrew-tap); when it's absent the
+# cask upload is skipped so the release itself still succeeds.
+homebrew_casks:
+  - name: macstrap
+    repository:
+      owner: XavierAgostino
+      name: homebrew-tap
+      branch: main
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    directory: Casks
+    homepage: https://github.com/XavierAgostino/macstrap
+    description: Bootstrap a modern macOS dev environment, in one command
+    skip_upload: '{{ if .Env.HOMEBREW_TAP_GITHUB_TOKEN }}false{{ else }}true{{ end }}'
+    caveats: |
+      This installs the macstrap binary only. For the full fresh-Mac bootstrap
+      (Homebrew packages, dotfiles, runtimes), run:
+        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/XavierAgostino/macstrap/main/install.sh)"
+    # The binaries aren't notarized, so strip the quarantine attribute Homebrew
+    # sets on download (per the GoReleaser homebrew_casks docs).
+    hooks:
+      post:
+        install: |
+          if system_command("/usr/bin/xattr", args: ["-h"]).exit_status == 0
+            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/macstrap"]
+          end
+
 release:
   github:
     owner: XavierAgostino

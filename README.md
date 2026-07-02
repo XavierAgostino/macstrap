@@ -6,6 +6,7 @@
 
 [![CI](https://github.com/XavierAgostino/macstrap/actions/workflows/ci.yml/badge.svg)](https://github.com/XavierAgostino/macstrap/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/XavierAgostino/macstrap?color=blue)](https://github.com/XavierAgostino/macstrap/releases/latest)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/XavierAgostino/macstrap/badge)](https://scorecard.dev/viewer/?uri=github.com/XavierAgostino/macstrap)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?logo=apple&logoColor=white)
 ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
@@ -43,6 +44,9 @@ Preview with `macstrap install --dry-run`. Revert with `macstrap uninstall`. Ide
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/XavierAgostino/macstrap/main/install.sh)"
 ```
 
+Already have Homebrew? `brew install XavierAgostino/tap/macstrap` gets the binary;
+the one-liner above does the full bootstrap.
+
 Open a new terminal:
 
 ```bash
@@ -68,9 +72,6 @@ Full walkthrough: [`docs/SETUP.md`](docs/SETUP.md).
 
 <table align="center">
   <tr>
-    <td align="center">
-<table>
-  <tr>
     <td align="center" width="104"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/logos/cursor-dark.svg"><img src=".github/assets/logos/cursor.svg" height="36" alt="Cursor"/></picture><br/><sub><b>Cursor</b></sub></td>
     <td align="center" width="104"><img src=".github/assets/logos/vscode.svg" height="36" alt="VS Code"/><br/><sub><b>VS Code</b></sub></td>
     <td align="center" width="104"><img src=".github/assets/logos/claude.svg" height="36" alt="Claude Code"/><br/><sub><b>Claude Code</b></sub></td>
@@ -93,9 +94,6 @@ Full walkthrough: [`docs/SETUP.md`](docs/SETUP.md).
     <td align="center" width="104"><img src=".github/assets/logos/notion.svg" height="36" alt="Notion"/><br/><sub><b>Notion</b></sub></td>
     <td align="center" width="104"><img src=".github/assets/logos/obsidian.svg" height="36" alt="Obsidian"/><br/><sub><b>Obsidian</b></sub></td>
     <td align="center" width="104"><img src=".github/assets/logos/spotify.svg" height="36" alt="Spotify"/><br/><sub><b>Spotify</b></sub></td>
-  </tr>
-</table>
-    </td>
   </tr>
 </table>
 
@@ -122,9 +120,6 @@ macstrap logs       # step logs from the last run
 
 <table align="center">
   <tr>
-    <td align="center">
-<table>
-  <tr>
     <th>Demo</th>
     <th>Command</th>
   </tr>
@@ -143,9 +138,6 @@ macstrap logs       # step logs from the last run
   <tr>
     <td align="center">Doctor</td>
     <td align="center"><code>macstrap demo doctor</code></td>
-  </tr>
-</table>
-    </td>
   </tr>
 </table>
 
@@ -221,9 +213,6 @@ macstrap uninstall     # dry-run back-out (--apply to perform)
 
 <table align="center">
   <tr>
-    <td align="center">
-<table>
-  <tr>
     <th>If you…</th>
     <th>Start here</th>
   </tr>
@@ -246,9 +235,6 @@ macstrap uninstall     # dry-run back-out (--apply to perform)
   <tr>
     <td align="center">Something broke</td>
     <td align="center"><a href="docs/TROUBLESHOOTING.md">TROUBLESHOOTING.md</a></td>
-  </tr>
-</table>
-    </td>
   </tr>
 </table>
 
