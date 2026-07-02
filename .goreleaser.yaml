@@ -35,6 +35,22 @@ archives:
 checksum:
   name_template: checksums.txt
 
+# Keyless (OIDC) cosign signature over checksums.txt — no keys to manage; the
+# signing identity is the release workflow itself. Verify with:
+#   cosign verify-blob --certificate checksums.txt.pem --signature checksums.txt.sig \
+#     --certificate-identity-regexp 'github.com/XavierAgostino/macstrap' \
+#     --certificate-oidc-issuer https://token.actions.githubusercontent.com checksums.txt
+signs:
+  - cmd: cosign
+    certificate: "${artifact}.pem"
+    args:
+      - sign-blob
+      - "--output-certificate=${certificate}"
+      - "--output-signature=${signature}"
+      - "${artifact}"
+      - "--yes"
+    artifacts: checksum
+
 # Publishes a Homebrew cask to XavierAgostino/homebrew-tap on release
 # (`brew install XavierAgostino/tap/macstrap`). Needs the HOMEBREW_TAP_GITHUB_TOKEN
 # secret (fine-grained PAT, contents:write on homebrew-tap); when it's absent the

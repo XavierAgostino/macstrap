@@ -4,7 +4,7 @@ All notable changes to macstrap are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/), and the project aims to follow
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.6.1] - 2026-07-02
 
 ### Added
 
@@ -17,6 +17,19 @@ All notable changes to macstrap are documented here. The format follows
   [XavierAgostino/homebrew-tap](https://github.com/XavierAgostino/homebrew-tap)
   (`brew install XavierAgostino/tap/macstrap`).
 - OpenSSF Scorecard workflow (weekly + on push to main) and README badge.
+- CodeQL static analysis of the Go layer (push, PR, weekly).
+
+### Security
+
+- Release artifacts are now signed: a keyless (OIDC) cosign signature over
+  `checksums.txt` ships with every release, proving artifacts were built by
+  this repo's release workflow.
+- All GitHub Actions are pinned by commit SHA (Dependabot keeps them updated),
+  and workflows run with least-privilege token permissions.
+- `main` is protected: required CI checks, no force pushes or deletions,
+  linear history.
+- Bumped `golang.org/x/sys` past GO-2026-5024 (Windows-only overflow; not
+  reachable from the darwin binary, flagged by OSV scanning).
 
 ### Changed
 
@@ -166,7 +179,8 @@ All notable changes to macstrap are documented here. The format follows
   macOS defaults script, CI (shellcheck + chezmoi render + Brewfile parse), and
   documentation.
 
-[Unreleased]: https://github.com/XavierAgostino/macstrap/compare/v0.5.0...HEAD
+[0.6.1]: https://github.com/XavierAgostino/macstrap/compare/v0.6.0...v0.6.1
+[0.6.0]: https://github.com/XavierAgostino/macstrap/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/XavierAgostino/macstrap/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/XavierAgostino/macstrap/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/XavierAgostino/macstrap/compare/v0.2.0...v0.3.0
