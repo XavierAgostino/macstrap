@@ -1,10 +1,10 @@
 # macstrap TUI demo — regenerate with:  vhs demo/tapes/tui.tape
 #
 # Records the REAL Bubble Tea TUI (cmd/macstrap) navigating its read-only
-# screens — dashboard, Doctor, the app picker (with / search), Report,
-# Security, Logs, and the Install plan preview. Non-mutating: pickers are
-# never confirmed and Install only shows the --dry-run plan, so nothing is
-# ever installed.
+# screens — dashboard (two-panel Actions | Status), Doctor, the Apps picker
+# (with / search), the CLI picker, Report, Security, Logs, and the Install
+# plan preview. Non-mutating: pickers are never confirmed and Install only
+# shows the --dry-run plan, so nothing is ever installed.
 #
 # The Hide block builds the binary to a temp dir and puts it first on PATH, so
 # `macstrap` resolves to the Go TUI (not the bash bin/macstrap fallback). It also
@@ -31,9 +31,10 @@ Type "printf 'Cloning dotfiles…\nApplying chezmoi state\nDone.\n' > $UI_LOG_DI
 Ctrl+L
 Show
 
-# Dashboard — status pane fills in as the report + background doctor land.
+# Dashboard — status pane fills in as the report + background doctor land;
+# linger until Health settles so the two-panel payoff state is on screen.
 Type "macstrap" Enter
-Sleep 6s
+Sleep 9s
 
 # Doctor — the background run is cached, so results show instantly.
 Enter
@@ -59,8 +60,22 @@ Sleep 1200ms
 Escape
 Sleep 800ms
 
-# Report — what macstrap manages.
+# CLI — optional project CLIs, grouped; picks are recorded and replay on the
+# next Mac. Toggle a couple and browse the preview pane (never confirmed).
 Down
+Enter
+Sleep 2500ms
+Space
+Down
+Space
+Sleep 1500ms
+Down
+Down
+Sleep 2s
+Escape
+Sleep 800ms
+
+# Report — what macstrap manages.
 Down
 Enter
 Sleep 4s
