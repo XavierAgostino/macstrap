@@ -9,7 +9,10 @@
 # The Hide block builds the binary to a temp dir and puts it first on PATH, so
 # `macstrap` resolves to the Go TUI (not the bash bin/macstrap fallback). It also
 # seeds a couple of fake step logs into UI_LOG_DIR so the Logs screen has content
-# (a fresh clone has none yet).
+# (a fresh clone has none yet), and points GIT_CONFIG_GLOBAL at an empty file so
+# commit signing reads as "off" — a realistic fresh-Mac warn that lets the
+# recording show Doctor's Suggested action and Security's advisory instead of an
+# all-green wall. Env-only: the real ~/.gitconfig is never touched.
 
 Output .github/assets/demo-tui.gif
 
@@ -28,6 +31,7 @@ Type "export PATH=/tmp/macstrap-demo:/opt/homebrew/bin:$PATH" Enter
 Type "export UI_LOG_DIR=/tmp/macstrap-demo-logs && mkdir -p $UI_LOG_DIR" Enter
 Type "printf 'Warning: Treating cursor as a cask.\n==> Downloading cursor\n==> Installing Cask cursor\ncursor was successfully installed!\n' > $UI_LOG_DIR/install-homebrew-casks.log" Enter
 Type "printf 'Cloning dotfiles…\nApplying chezmoi state\nDone.\n' > $UI_LOG_DIR/apply-dotfiles.log" Enter
+Type "export GIT_CONFIG_GLOBAL=/tmp/macstrap-demo-gitconfig && : > $GIT_CONFIG_GLOBAL" Enter
 Ctrl+L
 Show
 
@@ -36,9 +40,10 @@ Show
 Type "macstrap" Enter
 Sleep 9s
 
-# Doctor — the background run is cached, so results show instantly.
+# Doctor — cached from the background run; grouped checks with one seeded
+# warn, so the Suggested action footer is visible.
 Enter
-Sleep 4s
+Sleep 4500ms
 Escape
 Sleep 1s
 
