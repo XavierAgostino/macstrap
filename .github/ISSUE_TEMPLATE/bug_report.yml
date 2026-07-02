@@ -1,0 +1,46 @@
+name: Bug report
+description: Something in macstrap didn't work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [TROUBLESHOOTING.md](https://github.com/XavierAgostino/macstrap/blob/main/docs/TROUBLESHOOTING.md) first — the common failures are covered there.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you run, what did you expect, and what happened instead?
+      placeholder: |
+        Ran `macstrap install --work` and …
+    validations:
+      required: true
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: How is macstrap installed?
+      options:
+        - One-line installer (prebuilt binary)
+        - Shell engine only (bin/macstrap)
+        - Built from source (go build)
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and chip
+      placeholder: macOS 15.5, Apple M3
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: "`macstrap doctor --json` output"
+      description: Paste the output — it captures versions and environment state. Redact anything personal.
+      render: json
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: "`macstrap logs` shows step logs from the last run."
+      render: text

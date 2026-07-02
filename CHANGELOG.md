@@ -6,6 +6,21 @@ All notable changes to macstrap are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Community health files: `CONTRIBUTING.md` (local setup, CI checks,
+  conventions), `SECURITY.md` (private vulnerability reporting),
+  `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1), GitHub issue forms, a PR
+  template, and Dependabot updates for Go modules and Actions.
+- README: release badge and a Contributing section.
+
+### Fixed
+
+- `.chezmoiignore` now excludes the Go sources (`cmd/`, `internal/`, `go.mod`,
+  `go.sum`) and `demo/`, which `chezmoi apply` would otherwise have written
+  into `$HOME`. CI now fails if a repo-only file would ever leak into the home
+  directory again.
+
 ## [0.6.0] - 2026-07-01
 
 ### Added
